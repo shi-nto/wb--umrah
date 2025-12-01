@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from 'react';
+
+import type { Package } from '../types';
+// Modal import removed
 import { useNavigate } from 'react-router-dom';
 import { reservationApi } from '../api/reservations';
 import type { Reservation } from '../types';
@@ -10,10 +13,27 @@ export const ReservationsPage: React.FC = () => {
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState('');
+  // Modal-related state removed
+  const [packages, setPackages] = useState<Package[]>([]);
 
   useEffect(() => {
     loadReservations();
+    loadPackages();
   }, []);
+
+  const loadPackages = async () => {
+    try {
+      const response = await packageApi.list();
+      setPackages(response.data);
+    } catch (error) {
+      setPackages([]);
+    }
+  };
+  // doesPackExist removed
+
+  // handleOpenPackModal removed
+
+  // handleCreatePack removed
 
   const loadReservations = async () => {
     setIsLoading(true);
@@ -39,13 +59,18 @@ export const ReservationsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-gray-900">Reservations</h1>
-        <Button onClick={() => navigate('/admin/reservations/create')} className="flex items-center space-x-2">
-          <Plus size={20} />
-          <span>Add Reservation</span>
-        </Button>
+        <div className="flex items-center gap-4">
+          <Button onClick={() => navigate('/admin/reservations/create')} className="flex items-center space-x-2">
+            <Plus size={20} />
+            <span>Add Reservation</span>
+          </Button>
+          {/* Circular Add Pack Button removed */}
+        </div>
       </div>
+      {/* Modal for creating a new pack removed */}
 
       <div className="bg-white rounded-lg p-4 shadow">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

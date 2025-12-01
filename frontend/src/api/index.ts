@@ -11,8 +11,8 @@ export const eventApi = {
   },
 
   get: async (id: number) => {
-    const response = await apiClient.getInstance().get<ApiResponse<Event>>(`/events/${id}`);
-    return response.data.data;
+    const response = await apiClient.getInstance().get<Event>(`/events/${id}`);
+    return response.data;
   },
 
   create: async (event: Partial<Event>) => {
@@ -39,13 +39,13 @@ export const packageApi = {
     return response.data;
   },
   get: async (id: number) => {
-    const response = await apiClient.getInstance().get<ApiResponse<Package>>(`/packages/${id}`);
-    return response.data.data;
+    const response = await apiClient.getInstance().get<Package>(`/packages/${id}`);
+    return response.data;
   },
 
   show: async (id: number) => {
-    const response = await apiClient.getInstance().get<ApiResponse<Package>>(`/packages/${id}`);
-    return response.data.data;
+    const response = await apiClient.getInstance().get<Package>(`/packages/${id}`);
+    return response.data;
   },
 
   create: async (pkg: Partial<Package>) => {
@@ -73,8 +73,8 @@ export const hotelApi = {
   },
 
   get: async (id: number) => {
-    const response = await apiClient.getInstance().get<ApiResponse<Hotel>>(`/hotels/${id}`);
-    return response.data.data;
+    const response = await apiClient.getInstance().get<Hotel>(`/hotels/${id}`);
+    return response.data;
   },
 
   create: async (hotel: Partial<Hotel>) => {
@@ -102,8 +102,8 @@ export const roomApi = {
   },
 
   get: async (id: number) => {
-    const response = await apiClient.getInstance().get<ApiResponse<Room>>(`/rooms/${id}`);
-    return response.data.data;
+    const response = await apiClient.getInstance().get<Room>(`/rooms/${id}`);
+    return response.data;
   },
 
   create: async (room: Partial<Room>) => {
@@ -131,8 +131,8 @@ export const transportApi = {
   },
 
   get: async (id: number) => {
-    const response = await apiClient.getInstance().get<ApiResponse<Transport>>(`/transports/${id}`);
-    return response.data.data;
+    const response = await apiClient.getInstance().get<Transport>(`/transports/${id}`);
+    return response.data;
   },
 
   create: async (transport: Partial<Transport>) => {

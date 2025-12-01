@@ -13,6 +13,7 @@ use App\Http\Controllers\API\RelationshipController;
 use App\Http\Controllers\API\ReservationController;
 use App\Http\Controllers\API\RoomController;
 use App\Http\Controllers\API\TransportController;
+use App\Http\Controllers\API\AgentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,9 @@ Route::prefix('v1')->group(function () {
 
         // Users (Utilisateurs) - admin management
         Route::apiResource('users', App\Http\Controllers\API\UserController::class);
+
+        // Agents
+        Route::apiResource('agents', AgentController::class);
 
         // Reservations
         Route::apiResource('reservations', ReservationController::class);

@@ -20,7 +20,6 @@ export const AdminLayout: React.FC = () => {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
-
   const fullMenu = [
     { icon: Users, label: 'Pilgrims', path: '/admin/pilgrims' },
     { icon: Ticket, label: 'Reservations', path: '/admin/reservations' },
@@ -40,6 +39,11 @@ export const AdminLayout: React.FC = () => {
     { icon: Package, label: 'Packages', path: '/admin/packages' },
     { icon: Calendar, label: 'Events', path: '/admin/events' },
     { icon: Bell, label: 'Passport', path: '/admin/passport' },
+    // Hotel Management
+    { icon: Hotel, label: 'Hotel Management', path: '/admin/hotels' },
+    // Transport Management
+    { icon: Truck, label: 'Transport Management', path: '/admin/transports' },
+    { icon: UserCog, label: 'Utilisateurs', path: '/admin/utilisateurs' },
     { icon: UserCog, label: 'Profile', path: '/admin/profile' },
     { icon: Users, label: 'Relationship Manager', path: '/admin/relationships' },
   ];

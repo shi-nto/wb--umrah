@@ -96,7 +96,7 @@ npm run dev
 ```bash
 cd backend
 php artisan serve
-# Runs on http://localhost:8000
+# Runs on http://localhost:8001
 ```
 
 ---
@@ -106,8 +106,8 @@ php artisan serve
 | Component | URL | Credentials |
 |-----------|-----|-------------|
 | **Frontend (React)** | http://localhost:5173 | Use register or login |
-| **Filament Admin** | http://localhost:8000/admin | admin@umrah.com / password123 |
-| **API Base** | http://localhost:8000/api/v1 | Bearer token in headers |
+| **Filament Admin** | http://localhost:8001/admin | admin@umrah.com / password123 |
+| **API Base** | http://localhost:8001/api/v1 | Bearer token in headers |
 
 ---
 
@@ -334,7 +334,7 @@ echo $token; // Copy for API testing
 ```bash
 # Get pilgrims
 curl -H "Authorization: Bearer {token}" \
-  http://localhost:8000/api/v1/pilgrims
+  http://localhost:8001/api/v1/pilgrims
 
 # Create pilgrim
 curl -X POST -H "Authorization: Bearer {token}" \
@@ -348,7 +348,7 @@ curl -X POST -H "Authorization: Bearer {token}" \
     "ville": "Paris",
     "tel_1": "+33612345678"
   }' \
-  http://localhost:8000/api/v1/pilgrims
+  http://localhost:8001/api/v1/pilgrims
 ```
 
 ---
@@ -404,7 +404,7 @@ npm run dev
 **Solution**: Check MySQL is running, verify `.env` DB credentials
 
 ### API Not Responding
-**Issue**: `http://localhost:8000/api/v1/...` returns 404
+**Issue**: `http://localhost:8001/api/v1/...` returns 404
 **Solution**: 
 ```bash
 cd backend

@@ -9,20 +9,28 @@ export const RoomFormPage: React.FC = () => {
   const { hotelId, roomId } = useParams();
   const isEdit = Boolean(roomId);
   const [form, setForm] = useState<Partial<Room>>({ capacity: 1, price_per_night: 0 });
+  const [isLoading, setIsLoading] = useState(isEdit);
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (isEdit && roomId) loadRoom();
-  }, [roomId]);
+  }, [roomId, isEdit]);
 
   const loadRoom = async () => {
+    setIsLoading(true);
     try {
       const res = await roomApi.get(Number(roomId));
-      setForm(res as any);
+      if (res) {
+        setForm(res as any);
+      } else {
+        setErrorMessage('Room not found');
+      }
     } catch (err: any) {
       console.error('Failed to load room', err);
       setErrorMessage(err?.response?.data?.message ?? 'Failed to load room');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -50,11 +58,16 @@ export const RoomFormPage: React.FC = () => {
         <h1 className="text-2xl font-semibold">{isEdit ? 'Edit Room' : 'Create Room'}</h1>
         <div className="flex space-x-2">
           <Button variant="secondary" onClick={() => navigate(`/admin/hotels/${hotelId}/rooms`)}>Cancel</Button>
-          <Button onClick={handleSave} disabled={isSaving}>{isSaving ? 'Saving…' : 'Save'}</Button>
+          <Button onClick={handleSave} disabled={isSaving || isLoading}>{isSaving ? 'Saving…' : 'Save'}</Button>
         </div>
       </div>
 
-      <div className="bg-white rounded-lg p-6 shadow">
+      {isLoading && (
+        <div className="text-center py-8 text-gray-500">Loading...</div>
+      )}
+
+      {!isLoading && (
+        <div className="bg-white rounded-lg p-6 shadow">
         {errorMessage && (
           <div className="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">{errorMessage}</div>
         )}
@@ -94,6 +107,7 @@ export const RoomFormPage: React.FC = () => {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 };

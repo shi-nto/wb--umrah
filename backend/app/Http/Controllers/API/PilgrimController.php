@@ -14,7 +14,7 @@ class PilgrimController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        $pilgrims = Pilgrim::with('passportInfo')
+        $pilgrims = Pilgrim::with(['passportInfo'])
             ->when(
                 $request->search,
                 fn ($q) => $q->where('nom_francais', 'like', "%{$request->search}%")
@@ -41,7 +41,7 @@ class PilgrimController extends Controller
 
     public function show(Pilgrim $pilgrim): JsonResponse
     {
-        $pilgrim->load('passportInfo');
+        $pilgrim->load(['passportInfo']);
         return response()->json(new PilgrimResource($pilgrim));
     }
 

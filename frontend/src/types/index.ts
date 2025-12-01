@@ -47,6 +47,8 @@ export interface Pilgrim {
   tel_2?: string;
   type_diabete?: string;
   commentaire?: string;
+  agent_id?: number;
+  agent?: User;
   passportInfo?: PassportInfo;
   created_at: string;
   updated_at: string;

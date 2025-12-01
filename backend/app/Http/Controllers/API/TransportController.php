@@ -14,6 +14,13 @@ class TransportController extends Controller
             ->when($request->status, fn ($q) => $q->where('status', $request->status))
             ->paginate(15);
 
+        \Log::info('Transport index called', [
+            'search' => $request->search,
+            'status' => $request->status,
+            'count' => $transports->count(),
+            'total' => $transports->total()
+        ]);
+
         return response()->json($transports);
     }
 
@@ -38,6 +45,10 @@ class TransportController extends Controller
 
     public function show(Transport $transport)
     {
+        \Log::info('Transport show called', [
+            'transport_id' => $transport->id,
+            'transport_data' => $transport->toArray()
+        ]);
         return response()->json($transport);
     }
 

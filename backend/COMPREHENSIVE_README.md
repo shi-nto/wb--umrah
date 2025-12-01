@@ -49,7 +49,7 @@ DB_USERNAME=root
 DB_PASSWORD=your_password
 
 # Application URL
-APP_URL=http://localhost:8000
+APP_URL=http://localhost:8001
 ```
 
 ### 3. Database Migration
@@ -77,7 +77,7 @@ php artisan serve
 npm run dev
 ```
 
-**Filament Admin Panel:** http://localhost:8000/admin
+**Filament Admin Panel:** http://localhost:8001/admin
 
 ## 📦 Database Schema
 
@@ -240,13 +240,13 @@ npm run dev
 
 ### Accessing Admin
 
-Navigate to `http://localhost:8000/admin` and login with credentials created during setup.
+Navigate to `http://localhost:8001/admin` and login with credentials created during setup.
 
 ## 📡 API Documentation
 
 ### Base URL
 ```
-http://localhost:8000/api/v1
+http://localhost:8001/api/v1
 ```
 
 ### Authentication
@@ -264,7 +264,7 @@ Authorization: Bearer {token}
 **List Pilgrims** - `GET /pilgrims`
 ```bash
 curl -H "Authorization: Bearer {token}" \
-  http://localhost:8000/api/v1/pilgrims?search=Ahmed&type_pilgrim=Nouveau
+  http://localhost:8001/api/v1/pilgrims?search=Ahmed&type_pilgrim=Nouveau
 ```
 
 **Response:**
@@ -306,13 +306,13 @@ curl -X POST -H "Authorization: Bearer {token}" \
     "ville": "Paris",
     "tel_1": "+33612345678"
   }' \
-  http://localhost:8000/api/v1/pilgrims
+  http://localhost:8001/api/v1/pilgrims
 ```
 
 **Get Pilgrim** - `GET /pilgrims/{id}`
 ```bash
 curl -H "Authorization: Bearer {token}" \
-  http://localhost:8000/api/v1/pilgrims/1
+  http://localhost:8001/api/v1/pilgrims/1
 ```
 
 **Update Pilgrim** - `PUT /pilgrims/{id}`
@@ -320,13 +320,13 @@ curl -H "Authorization: Bearer {token}" \
 curl -X PUT -H "Authorization: Bearer {token}" \
   -H "Content-Type: application/json" \
   -d '{"ville": "Lyon"}' \
-  http://localhost:8000/api/v1/pilgrims/1
+  http://localhost:8001/api/v1/pilgrims/1
 ```
 
 **Delete Pilgrim** - `DELETE /pilgrims/{id}`
 ```bash
 curl -X DELETE -H "Authorization: Bearer {token}" \
-  http://localhost:8000/api/v1/pilgrims/1
+  http://localhost:8001/api/v1/pilgrims/1
 ```
 
 #### Reservations
@@ -334,7 +334,7 @@ curl -X DELETE -H "Authorization: Bearer {token}" \
 **List Reservations** - `GET /reservations`
 ```bash
 curl -H "Authorization: Bearer {token}" \
-  "http://localhost:8000/api/v1/reservations?pilgrim_id=1&package_id=2"
+  "http://localhost:8001/api/v1/reservations?pilgrim_id=1&package_id=2"
 ```
 
 **Create Reservation** - `POST /reservations`
@@ -349,7 +349,7 @@ curl -X POST -H "Authorization: Bearer {token}" \
     "montant_paye": 500.00,
     "selectionne": false
   }' \
-  http://localhost:8000/api/v1/reservations
+  http://localhost:8001/api/v1/reservations
 ```
 
 **Get Reservation** - `GET /reservations/{id}`
@@ -360,7 +360,7 @@ curl -X POST -H "Authorization: Bearer {token}" \
 
 **List Events** - `GET /events`
 ```bash
-curl http://localhost:8000/api/v1/events?search=Hajj2025
+curl http://localhost:8001/api/v1/events?search=Hajj2025
 ```
 
 **Get Event** - `GET /events/{id}`
@@ -369,7 +369,7 @@ curl http://localhost:8000/api/v1/events?search=Hajj2025
 
 **List Packages** - `GET /packages`
 ```bash
-curl http://localhost:8000/api/v1/packages?search=Umrah
+curl http://localhost:8001/api/v1/packages?search=Umrah
 ```
 
 **Get Package** - `GET /packages/{id}`
@@ -445,7 +445,7 @@ $token = $user->createToken('api-token')->plainTextToken;
 
 ```bash
 curl -H "Authorization: Bearer {token}" \
-  http://localhost:8000/api/v1/pilgrims
+  http://localhost:8001/api/v1/pilgrims
 ```
 
 ## 🧪 Testing

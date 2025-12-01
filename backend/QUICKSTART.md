@@ -54,7 +54,7 @@ php artisan make:filament-user
 **Terminal 1 - Backend:**
 ```bash
 php artisan serve
-# Runs on http://localhost:8000
+# Runs on http://localhost:8001
 ```
 
 **Terminal 2 - Frontend:**
@@ -67,14 +67,14 @@ npm run dev
 
 | Service | URL | Purpose |
 |---------|-----|---------|
-| **Admin Panel** | http://localhost:8000/admin | Filament dashboard |
-| **API** | http://localhost:8000/api/v1 | RESTful endpoints |
+| **Admin Panel** | http://localhost:8001/admin | Filament dashboard |
+| **API** | http://localhost:8001/api/v1 | RESTful endpoints |
 | **Frontend** | http://localhost:5173 | React app |
 
 ## 📱 First Actions
 
 1. **Login to Admin Panel**
-   - Go to http://localhost:8000/admin
+   - Go to http://localhost:8001/admin
    - Use credentials from step 3
 
 2. **Create Test Data**
@@ -85,8 +85,8 @@ npm run dev
 
 3. **Test API**
    ```bash
-   curl http://localhost:8000/api/v1/events
-   curl http://localhost:8000/api/v1/packages
+   curl http://localhost:8001/api/v1/events
+   curl http://localhost:8001/api/v1/packages
    ```
 
 ## 🆘 Common Issues
@@ -100,7 +100,7 @@ npm run dev
 php artisan key:generate
 ```
 
-### Port 8000 already in use
+### Port 8001 already in use
 ```bash
 php artisan serve --port=8001
 ```

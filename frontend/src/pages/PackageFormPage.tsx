@@ -20,23 +20,45 @@ export const PackageFormPage: React.FC = () => {
   const [packageHotels, setPackageHotels] = useState<Partial<PackageHotel>[]>([]);
   const [packageTransports, setPackageTransports] = useState<Partial<PackageTransport>[]>([]);
   const [packageRooms, setPackageRooms] = useState<Partial<PackageRoom>[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
   const { user } = useAuthStore();
+
+  // Helper function to deduplicate transports by transport_id
+  const deduplicateTransports = (pts: Partial<PackageTransport>[]) => {
+    const seen = new Set<number>();
+    return pts.filter((pt) => {
+      const tid = (pt as any).transport_id ?? (pt as any).transport?.id;
+      if (!tid) return true;
+      if (seen.has(tid)) return false;
+      seen.add(tid);
+      return true;
+    });
+  };
+
   const loadPackage = async (pkgId: number) => {
     try {
+      setIsLoading(true);
       const res = await packageApi.show(pkgId);
+      console.log('Loaded package:', res);
+      const pkg = (res as any).data ?? res;
       setForm({
-        type_pack: res.type_pack || '',
-        category: res.category || '',
-        programme: res.programme || '',
-        agent_id: res.agent_id,
-        event_id: res.event_id,
+        type_pack: pkg.type_pack || '',
+        category: pkg.category || '',
+        programme: pkg.programme || '',
+        agent_id: pkg.agent_id,
+        event_id: pkg.event_id,
       });
-      setPackageHotels(res.packageHotels || []);
-      setPackageTransports(res.packageTransports || []);
-      setPackageRooms(res.packageRooms || []);
+      setPackageHotels(pkg.packageHotels || []);
+      // Deduplicate packageTransports by transport id to avoid showing the same transport multiple times
+      const rawPts = pkg.packageTransports || [];
+      const uniquePts = deduplicateTransports(rawPts as any[]);
+      setPackageTransports(uniquePts);
+      setPackageRooms(pkg.packageRooms || []);
     } catch (err: any) {
       console.error('Failed to load package', err);
       setErrorMessage(err?.response?.data?.message ?? err.message ?? 'Failed to load package');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -92,7 +114,19 @@ export const PackageFormPage: React.FC = () => {
   };
 
   const removePackageHotel = (index: number) => {
-    setPackageHotels(packageHotels.filter((_, i) => i !== index));
+    (async () => {
+      const target = packageHotels[index];
+      // If this is an existing association with an id, delete on server
+      if (isEdit && target && (target as any).id) {
+        try {
+          await packageHotelApi.delete((target as any).id);
+          console.log('Deleted packageHotel id', (target as any).id);
+        } catch (err) {
+          console.warn('Failed to delete packageHotel on server', err);
+        }
+      }
+      setPackageHotels(prev => prev.filter((_, i) => i !== index));
+    })();
   };
 
   const updatePackageHotel = (index: number, field: keyof PackageHotel, value: any) => {
@@ -106,7 +140,18 @@ export const PackageFormPage: React.FC = () => {
   };
 
   const removePackageTransport = (index: number) => {
-    setPackageTransports(packageTransports.filter((_, i) => i !== index));
+    (async () => {
+      const target = packageTransports[index];
+      if (isEdit && target && (target as any).id) {
+        try {
+          await packageTransportApi.delete((target as any).id);
+          console.log('Deleted packageTransport id', (target as any).id);
+        } catch (err) {
+          console.warn('Failed to delete packageTransport on server', err);
+        }
+      }
+      setPackageTransports(prev => prev.filter((_, i) => i !== index));
+    })();
   };
 
   const updatePackageTransport = (index: number, field: keyof PackageTransport, value: any) => {
@@ -120,7 +165,18 @@ export const PackageFormPage: React.FC = () => {
   };
 
   const removePackageRoom = (index: number) => {
-    setPackageRooms(packageRooms.filter((_, i) => i !== index));
+    (async () => {
+      const target = packageRooms[index];
+      if (isEdit && target && (target as any).id) {
+        try {
+          await packageRoomApi.delete((target as any).id);
+          console.log('Deleted packageRoom id', (target as any).id);
+        } catch (err) {
+          console.warn('Failed to delete packageRoom on server', err);
+        }
+      }
+      setPackageRooms(prev => prev.filter((_, i) => i !== index));
+    })();
   };
 
   const updatePackageRoom = (index: number, field: keyof PackageRoom, value: any) => {
@@ -130,13 +186,15 @@ export const PackageFormPage: React.FC = () => {
   };
 
   useEffect(() => {
-    if (isEdit && id) loadPackage(Number(id));
     loadEvents();
     loadAgents();
     loadHotels();
     loadTransports();
     loadRooms();
-  }, [id]);
+    if (isEdit && id) {
+      loadPackage(Number(id));
+    }
+  }, [id, isEdit]);
 
   // useEffect(() => {
   //   if (user && user.role === 'agent') {
@@ -215,6 +273,7 @@ export const PackageFormPage: React.FC = () => {
         {errorMessage && (
           <div className="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">{errorMessage}</div>
         )}
+        {isLoading && <div className="mb-4 text-center text-gray-600">Loading package...</div>}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700">Type</label>
@@ -306,10 +365,10 @@ export const PackageFormPage: React.FC = () => {
         {/* Transports Section */}
         <div className="mt-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-medium text-gray-900">Transports</h3>
+            <h3 className="text-lg font-medium text-gray-900">Associated Transports</h3>
             <div className="flex space-x-2">
               <Button type="button" onClick={() => navigate('/admin/transports')} variant="secondary">Manage Transports</Button>
-              <Button type="button" onClick={addPackageTransport} variant="secondary">Add Transport</Button>
+              <Button type="button" onClick={addPackageTransport} variant="secondary">+ Add Transport</Button>
             </div>
           </div>
           {transports.length === 0 && (
@@ -317,24 +376,71 @@ export const PackageFormPage: React.FC = () => {
               No transports available. <button onClick={() => navigate('/admin/transports')} className="font-semibold underline">Create a transport first</button>
             </div>
           )}
-          {packageTransports.map((pt, index) => (
-            <div key={index} className="flex items-center justify-between mb-4 p-4 border rounded bg-gray-50">
-              <div className="flex-1">
-                <div className="font-medium text-gray-900">
-                  {pt.transport?.type} - {pt.transport?.provider}
-                </div>
-                <div className="text-sm text-gray-600">
-                  {pt.transport?.depart_city} → {pt.transport?.arrive_city} | {pt.transport?.depart_date} | ${pt.transport?.price}
-                </div>
+          
+          {(() => {
+            // Deduplicate packageTransports for display
+            const displayedTransports = deduplicateTransports(packageTransports);
+            return displayedTransports.length > 0 ? (
+              <div className="space-y-3">
+                {displayedTransports.map((pt, index) => {
+                  const t = (pt as any).transport ?? transports.find(tr => tr.id === (pt as any).transport_id);
+                  return (
+                    <div key={(pt as any).id ?? (pt as any).transport_id ?? index} className="border border-gray-300 rounded-lg p-4 bg-white hover:shadow-md transition-shadow">
+                      {/* Transport Card Header */}
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1">
+                          {/* If transport details exist, show them */}
+                          {t ? (
+                            <>
+                              <div className="flex items-center gap-2 mb-2">
+                                <span className="text-lg font-bold text-blue-600">{index + 1}.</span>
+                                <h4 className="text-base font-semibold text-gray-900">{t.type}</h4>
+                                <span className="text-sm bg-blue-100 text-blue-700 px-2 py-1 rounded">{t.provider}</span>
+                              </div>
+                              <div className="ml-7 space-y-1 text-sm text-gray-600">
+                                <p><strong>Route:</strong> {t.depart_city} → {t.arrive_city}</p>
+                                {t.depart_date && <p><strong>Depart:</strong> {new Date(t.depart_date).toLocaleDateString()}</p>}
+                                {t.arrive_date && <p><strong>Arrive:</strong> {new Date(t.arrive_date).toLocaleDateString()}</p>}
+                                {t.price && <p><strong>Price:</strong> <span className="font-semibold text-gray-900">${t.price}</span></p>}
+                                {t.reference && <p><strong>Reference:</strong> {t.reference}</p>}
+                              </div>
+                            </>
+                          ) : (
+                            /* If no transport details, show select */
+                            <select 
+                              value={(pt as any).transport_id ?? ''} 
+                              onChange={(e) => updatePackageTransport(packageTransports.indexOf(pt), 'transport_id', Number(e.target.value))} 
+                              className="w-full border border-gray-300 rounded-md shadow-sm px-3 py-2 focus:ring-2 focus:ring-blue-500"
+                            >
+                              <option value="">-- Select Transport --</option>
+                              {transports.map((tr) => (
+                                <option key={tr.id} value={tr.id}>
+                                  {tr.type} - {tr.provider} ({tr.depart_city} → {tr.arrive_city})
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        </div>
+                        <Button 
+                          type="button" 
+                          onClick={() => removePackageTransport(packageTransports.indexOf(pt))} 
+                          variant="danger"
+                          className="whitespace-nowrap"
+                        >
+                          Remove
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-              <Button type="button" onClick={() => removePackageTransport(index)} variant="danger">Remove</Button>
-            </div>
-          ))}
-          {packageTransports.length === 0 && transports.length > 0 && (
-            <div className="p-4 text-center text-gray-500">
-              No transports added to this package yet. Click "Add Transport" to add one.
-            </div>
-          )}
+            ) : (
+              <div className="p-8 text-center border-2 border-dashed border-gray-300 rounded-lg bg-gray-50">
+                <p className="text-gray-500 mb-2">No transports added to this package yet</p>
+                <Button type="button" onClick={addPackageTransport} variant="secondary">+ Add Transport</Button>
+              </div>
+            );
+          })()}
         </div>
       </div>
     </div>

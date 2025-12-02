@@ -39,10 +39,17 @@ export const PilgrimFormPage: React.FC = () => {
   const loadPilgrim = async () => {
     setIsLoading(true);
     try {
-      const pilgrim = await pilgrimApi.get(Number(id));
-      setFormData(pilgrim);
-    } catch (error) {
-      setError('Failed to load pilgrim');
+      const response = await pilgrimApi.get(Number(id));
+      if (!response) {
+        setError('Pilgrim not found');
+        return;
+      }
+      setFormData(prev => ({ ...prev, ...response }));
+    } catch (error: any) {
+      const errorMsg = error?.response?.status === 404 
+        ? 'Pilgrim not found' 
+        : 'Failed to load pilgrim';
+      setError(errorMsg);
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -122,7 +129,7 @@ export const PilgrimFormPage: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Pilgrim Type</label>
                 <select
                   name="type_pilgrim"
-                  value={formData.type_pilgrim}
+                  value={formData.type_pilgrim ?? 'Nouveau'}
                   onChange={handleChange}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
@@ -135,7 +142,7 @@ export const PilgrimFormPage: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Gender</label>
                 <select
                   name="sexe"
-                  value={formData.sexe}
+                  value={formData.sexe ?? 'Homme'}
                   onChange={handleChange}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >

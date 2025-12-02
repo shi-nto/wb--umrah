@@ -19,6 +19,7 @@ class StoreReservationRequest extends FormRequest
             'room_id' => 'required|exists:rooms,id',
             'total_prix' => 'required|numeric|min:0',
             'montant_paye' => 'required|numeric|min:0',
+            'remaining_balance' => 'nullable|numeric',
             'selectionne' => 'boolean',
         ];
     }

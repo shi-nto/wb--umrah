@@ -22,6 +22,7 @@ import { TransportsPage } from './pages/TransportsPage';
 import { TransportFormPage } from './pages/TransportFormPage';
 import PassportPage from './pages/PassportPage';
 import { RelationshipManagerPage } from './pages/RelationshipManagerPage';
+import { AlertsPage } from './pages/AlertsPage';
 
 const router = createBrowserRouter([
   {
@@ -146,6 +147,10 @@ const router = createBrowserRouter([
         {
           path: 'passport',
           element: <PassportPage />,
+        },
+        {
+          path: 'alerts',
+          element: <AlertsPage />,
         },
     ],
   },

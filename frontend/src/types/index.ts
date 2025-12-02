@@ -219,8 +219,20 @@ export interface PaginatedResponse<T> {
   };
 }
 
+// Alert Types
+export interface Alert {
+  id: number;
+  pilgrim_id: number;
+  pilgrim?: Pilgrim;
+  type: string;
+  message: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
 // Error Response
 export interface ApiError {
   message: string;
   errors?: Record<string, string[]>;
 }
+

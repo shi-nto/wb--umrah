@@ -286,3 +286,32 @@ export const passportInfoApi = {
     await apiClient.getInstance().delete(`/passport-infos/${id}`);
   },
 };
+
+// Alerts API
+export const alertApi = {
+  list: async (page = 1, pilgrimId?: number) => {
+    const response = await apiClient.getInstance().get<PaginatedResponse<any>>('/alerts', {
+      params: { page, pilgrim_id: pilgrimId },
+    });
+    return response.data;
+  },
+
+  get: async (id: number) => {
+    const response = await apiClient.getInstance().get<any>(`/alerts/${id}`);
+    return response.data;
+  },
+
+  create: async (alert: { pilgrim_id: number; type: string; message: string }) => {
+    const response = await apiClient.getInstance().post<ApiResponse<any>>('/alerts', alert);
+    return response.data.data;
+  },
+
+  update: async (id: number, alert: Partial<{ pilgrim_id: number; type: string; message: string }>) => {
+    const response = await apiClient.getInstance().put<ApiResponse<any>>(`/alerts/${id}`, alert);
+    return response.data.data;
+  },
+
+  delete: async (id: number) => {
+    await apiClient.getInstance().delete(`/alerts/${id}`);
+  },
+};

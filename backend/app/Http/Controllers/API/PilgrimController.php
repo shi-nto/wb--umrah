@@ -42,7 +42,9 @@ class PilgrimController extends Controller
     public function show(Pilgrim $pilgrim): JsonResponse
     {
         $pilgrim->load(['passportInfo']);
-        return response()->json(new PilgrimResource($pilgrim));
+        return response()->json([
+            'data' => new PilgrimResource($pilgrim),
+        ]);
     }
 
     public function update(StorePilgrimRequest $request, Pilgrim $pilgrim): JsonResponse

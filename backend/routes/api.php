@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\API\AlertController;
 use App\Http\Controllers\API\EventController;
 use App\Http\Controllers\API\HotelController;
 use App\Http\Controllers\API\PackageController;
 use App\Http\Controllers\API\PackageHotelController;
 use App\Http\Controllers\API\PackageRoomController;
 use App\Http\Controllers\API\PackageTransportController;
+use App\Http\Controllers\API\InternalLogController;
 use App\Http\Controllers\API\PassportInfoController;
 use App\Http\Controllers\API\PilgrimController;
 use App\Http\Controllers\API\RelationshipController;
@@ -47,6 +49,9 @@ Route::prefix('v1')->group(function () {
         // Relationships
         Route::apiResource('relationships', RelationshipController::class);
 
+        // Alerts
+        Route::apiResource('alerts', AlertController::class);
+
         // Passport Info
         Route::apiResource('passport-infos', PassportInfoController::class);
 
@@ -78,8 +83,11 @@ Route::prefix('v1')->group(function () {
         Route::delete('/package-hotels/{packageHotel}', [PackageHotelController::class, 'destroy']);
         Route::post('/package-transports', [PackageTransportController::class, 'store']);
         Route::delete('/package-transports/{packageTransport}', [PackageTransportController::class, 'destroy']);
+        Route::post('/package-transports/unlink', [PackageTransportController::class, 'unlink']);
         Route::post('/package-rooms', [PackageRoomController::class, 'store']);
         Route::delete('/package-rooms/{packageRoom}', [PackageRoomController::class, 'destroy']);
+        // Internal logging endpoint for frontend actions (writes to laravel.log)
+        Route::post('/internal-logs', [InternalLogController::class, 'store']);
     });
 });
 

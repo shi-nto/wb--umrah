@@ -24,8 +24,8 @@ class Transport extends Model
     ];
 
     protected $casts = [
-        'depart_date' => 'datetime',
-        'arrive_date' => 'datetime',
+        'depart_date' => 'datetime:Y-m-d H:i:s',
+        'arrive_date' => 'datetime:Y-m-d H:i:s',
         'price' => 'decimal:2',
     ];
 

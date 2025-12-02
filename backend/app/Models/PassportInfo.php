@@ -18,8 +18,8 @@ class PassportInfo extends Model
     ];
 
     protected $casts = [
-        'date_delivrance' => 'date',
-        'date_expiration' => 'date',
+        'date_delivrance' => 'date:Y-m-d',
+        'date_expiration' => 'date:Y-m-d',
     ];
 
     public function pilgrim(): BelongsTo

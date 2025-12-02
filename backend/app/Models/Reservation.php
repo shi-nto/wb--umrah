@@ -17,12 +17,14 @@ class Reservation extends Model
         'total_prix',
         'montant_paye',
         'selectionne',
+        'remaining_balance',
     ];
 
     protected $casts = [
         'total_prix' => 'decimal:2',
         'montant_paye' => 'decimal:2',
         'selectionne' => 'boolean',
+        'remaining_balance' => 'decimal:2',
     ];
 
     public function pilgrim(): BelongsTo
@@ -42,6 +44,12 @@ class Reservation extends Model
 
     public function getRemainingBalanceAttribute(): float
     {
+        // If a manual remaining_balance is stored in the attributes, return it.
+        if (array_key_exists('remaining_balance', $this->attributes) && $this->attributes['remaining_balance'] !== null) {
+            return floatval($this->attributes['remaining_balance']);
+        }
+
+        // Otherwise, compute it from total_prix - montant_paye
         return floatval($this->total_prix - $this->montant_paye);
     }
 }

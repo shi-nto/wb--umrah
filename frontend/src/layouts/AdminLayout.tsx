@@ -13,6 +13,7 @@ import {
   Truck,
   UserCog,
   Bell,
+  AlertCircle,
 } from 'lucide-react';
 
 export const AdminLayout: React.FC = () => {
@@ -29,6 +30,7 @@ export const AdminLayout: React.FC = () => {
     { icon: Truck, label: 'Transport', path: '/admin/transports' },
     { icon: UserCog, label: 'Utilisateurs', path: '/admin/utilisateurs' },
     { icon: Bell, label: 'Passport', path: '/admin/passport' },
+    { icon: AlertCircle, label: 'Alerts', path: '/admin/alerts' },
     { icon: UserCog, label: 'Profile', path: '/admin/profile' },
     { icon: Users, label: 'Relationship Manager', path: '/admin/relationships' },
   ];
@@ -39,6 +41,7 @@ export const AdminLayout: React.FC = () => {
     { icon: Package, label: 'Packages', path: '/admin/packages' },
     { icon: Calendar, label: 'Events', path: '/admin/events' },
     { icon: Bell, label: 'Passport', path: '/admin/passport' },
+    { icon: AlertCircle, label: 'Alerts', path: '/admin/alerts' },
     // Hotel Management
     { icon: Hotel, label: 'Hotel Management', path: '/admin/hotels' },
     // Transport Management

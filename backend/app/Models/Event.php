@@ -23,9 +23,9 @@ class Event extends Model
     ];
 
     protected $casts = [
-        'date' => 'date',
-        'depart_date' => 'date',
-        'return_date' => 'date',
+        'date' => 'date:Y-m-d',
+        'depart_date' => 'date:Y-m-d',
+        'return_date' => 'date:Y-m-d',
     ];
 
     public function packages(): HasMany
